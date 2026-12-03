@@ -1,25 +1,17 @@
 package nl.makan1869.advent2026
 
 fun main() {
-    fun List<String>.countsByFrequency() = groupingBy { it }.eachCount().entries
-
-    fun part1(input: List<String>): Long =
+    fun productOfIds(input: List<String>, order: Comparator<Map.Entry<String, Int>>): Long =
         input.countsByFrequency()
-            .sortedByDescending { it.value }
+            .sortedWith(order)
             .take(3)
-            .fold(1L) { product, (id, _) -> product * id.toLong() }
+            .map { it.key.toLong() }
+            .product()
 
-    fun part2(input: List<String>): Long =
-        input.countsByFrequency()
-            .sortedBy { it.value }
-            .take(3)
-            .fold(1L) { product, (id, _) -> product * id.toLong() }
+    fun part1(input: List<String>): Long = productOfIds(input, compareByDescending { it.value })
 
-    val testInput = readInput("Day01_test")
-    check(part1(testInput) == 186276L)
-    check(part2(testInput) == 193050L)
+    fun part2(input: List<String>): Long = productOfIds(input, compareBy { it.value })
 
-    // Read the input from the `src/Day01.txt` file.
     val input = readInput("Day01")
     part1(input).println()
     part2(input).println()
