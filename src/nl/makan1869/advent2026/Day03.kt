@@ -1,40 +1,19 @@
 package nl.makan1869.advent2026
 
 fun main() {
-    fun List<String>.isTree(row: Int, col: Int) = charAtOrNull(row, col) == '#'
+    fun squareEdges(input: List<String>): List<Pair<Int, Int>> {
+        fun isTree(row: Int, col: Int) = input.getOrNull(row)?.getOrNull(col) == '#'
 
-    fun part1(input: List<String>): Int {
-        var squares = 0
-        input.forEachPositionOf('#') { row, col ->
-            var side = 1
-            while (row + side < input.size && col + side < input[row].length) {
-                if (input.isTree(row, col + side) && input.isTree(row + side, col) && input.isTree(row + side, col + side)) {
-                    squares++
-                }
-                side++
-            }
+        val trees = input.flatMapIndexed { row, line -> line.indices.filter { line[it] == '#' }.map { row to it } }
+        return trees.flatMap { (row, col) ->
+            trees.map { (otherRow, otherCol) -> otherRow - row to otherCol - col }
+                .filter { (a, b) -> a > 0 && b >= 0 && isTree(row - b, col + a) && isTree(row + a - b, col + b + a) }
         }
-        return squares
     }
 
-    // Every square has exactly one counter-clockwise edge vector (a, b) with a > 0 and b >= 0.
-    fun part2(input: List<String>): Int {
-        val size = maxOf(input.size, input.maxOf { it.length })
-        var squares = 0
-        input.forEachPositionOf('#') { row, col ->
-            for (a in 1 until size) {
-                for (b in 0 until size) {
-                    if (input.isTree(row + a, col + b) &&
-                        input.isTree(row + a - b, col + b + a) &&
-                        input.isTree(row - b, col + a)
-                    ) {
-                        squares++
-                    }
-                }
-            }
-        }
-        return squares
-    }
+    fun part1(input: List<String>): Int = squareEdges(input).count { (_, b) -> b == 0 }
+
+    fun part2(input: List<String>): Int = squareEdges(input).size
 
     val input = readInput("Day03")
     part1(input).println()

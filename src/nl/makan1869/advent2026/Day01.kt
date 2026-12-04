@@ -1,16 +1,14 @@
 package nl.makan1869.advent2026
 
 fun main() {
-    fun productOfIds(input: List<String>, order: Comparator<Map.Entry<String, Int>>): Long =
-        input.countsByFrequency()
-            .sortedWith(order)
-            .take(3)
+    fun idsFromLeastToMostCommon(input: List<String>): List<Long> =
+        input.groupingBy { it }.eachCount().entries
+            .sortedBy { it.value }
             .map { it.key.toLong() }
-            .product()
 
-    fun part1(input: List<String>): Long = productOfIds(input, compareByDescending { it.value })
+    fun part1(input: List<String>): Long = idsFromLeastToMostCommon(input).takeLast(3).reduce(Long::times)
 
-    fun part2(input: List<String>): Long = productOfIds(input, compareBy { it.value })
+    fun part2(input: List<String>): Long = idsFromLeastToMostCommon(input).take(3).reduce(Long::times)
 
     val input = readInput("Day01")
     part1(input).println()
