@@ -3,7 +3,10 @@ package nl.makan1869.advent2026
 fun main() {
     val colors = "roygbv"
 
-    fun distance(from: Int, to: Int) = (to - from - 1).mod(colors.length) + 1
+    fun distance(
+        from: Int,
+        to: Int,
+    ) = (to - from - 1).mod(colors.length) + 1
 
     fun program(input: List<String>): List<Int> = input.joinToString("").map(colors::indexOf)
 

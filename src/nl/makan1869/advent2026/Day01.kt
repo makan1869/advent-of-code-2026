@@ -2,7 +2,10 @@ package nl.makan1869.advent2026
 
 fun main() {
     fun idsFromLeastToMostCommon(input: List<String>): List<Long> =
-        input.groupingBy { it }.eachCount().entries
+        input
+            .groupingBy { it }
+            .eachCount()
+            .entries
             .sortedBy { it.value }
             .map { it.key.toLong() }
 
