@@ -43,6 +43,8 @@ fun <T> bfsDistances(
     next: (T) -> Iterable<T>,
 ): Map<T, Int> = bfsLayers(start, next).flatMapIndexed { distance, layer -> layer.map { it to distance } }.toMap()
 
-operator fun Pair<Int, Int>.plus(other: Pair<Int, Int>) = first + other.first to second + other.second
+typealias Position = Pair<Int, Int>
 
-operator fun Pair<Int, Int>.minus(other: Pair<Int, Int>) = first - other.first to second - other.second
+operator fun Position.plus(other: Position) = first + other.first to second + other.second
+
+operator fun Position.minus(other: Position) = first - other.first to second - other.second

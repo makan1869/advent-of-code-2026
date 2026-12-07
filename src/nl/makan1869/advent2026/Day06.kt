@@ -1,7 +1,5 @@
 package nl.makan1869.advent2026
 
-typealias Position = Pair<Int, Int>
-
 fun main() {
     fun wires(input: List<String>): Map<String, Set<String>> =
         input
