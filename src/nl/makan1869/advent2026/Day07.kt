@@ -3,8 +3,6 @@ package nl.makan1869.advent2026
 import kotlin.math.roundToInt
 
 fun main() {
-    fun String.toPosition(): Position = substringBefore(",").toInt() to substringAfter(",").toInt()
-
     fun Position.toTarget() = mapOf("x" to first.toDouble(), "y" to second.toDouble())
 
     fun equation(

@@ -4,6 +4,7 @@ import java.math.BigInteger
 import java.security.MessageDigest
 import kotlin.io.path.Path
 import kotlin.io.path.readText
+import kotlin.math.sqrt
 
 /**
  * Reads lines from the given input txt file.
@@ -45,6 +46,22 @@ fun <T> bfsDistances(
 
 typealias Position = Pair<Int, Int>
 
+/**
+ * Reads a position written as "x,y".
+ */
+fun String.toPosition(): Position = substringBefore(",").toInt() to substringAfter(",").toInt()
+
 operator fun Position.plus(other: Position) = first + other.first to second + other.second
 
 operator fun Position.minus(other: Position) = first - other.first to second - other.second
+
+/**
+ * The sum 1 + 2 + ... + [n].
+ */
+fun triangular(n: Long) = n * (n + 1) / 2
+
+/**
+ * The smallest n for which [triangular] is at least [total].
+ */
+fun triangularRoot(total: Long): Long =
+    generateSequence(((sqrt(8.0 * total + 1) - 1) / 2).toLong()) { it + 1 }.first { triangular(it) >= total }
