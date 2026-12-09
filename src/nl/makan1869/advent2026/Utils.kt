@@ -65,3 +65,24 @@ fun triangular(n: Long) = n * (n + 1) / 2
  */
 fun triangularRoot(total: Long): Long =
     generateSequence(((sqrt(8.0 * total + 1) - 1) / 2).toLong()) { it + 1 }.first { triangular(it) >= total }
+
+/**
+ * Groups the nodes that are connected through [neighbours], mapping each node to a representative of its group.
+ */
+fun <T> connectedComponents(neighbours: Map<T, List<T>>): Map<T, T> {
+    val representative = mutableMapOf<T, T>()
+    for (node in neighbours.keys) {
+        if (node !in representative) {
+            bfsLayers(node) { neighbours.getValue(it) }.flatten().forEach { representative[it] = node }
+        }
+    }
+    return representative
+}
+
+/**
+ * Applies [step] to [start], and to each result, until a step no longer changes anything.
+ */
+fun <T> fixedPoint(
+    start: T,
+    step: (T) -> T,
+): T = generateSequence(start) { step(it).takeIf { next -> next != it } }.last()

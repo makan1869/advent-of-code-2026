@@ -10,7 +10,6 @@ fun main() {
 
     fun program(input: List<String>): List<Int> = input.joinToString("").map(colors::indexOf)
 
-    // The robot starts at red, which is index 0.
     fun part1(input: List<String>): Int = (listOf(0) + program(input)).zipWithNext(::distance).sum()
 
     fun part2(input: List<String>): Int {

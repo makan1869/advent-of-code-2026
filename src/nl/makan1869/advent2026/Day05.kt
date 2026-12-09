@@ -5,13 +5,17 @@ import java.math.BigInteger
 typealias Button = (BigInteger) -> BigInteger
 
 fun main() {
+    val octalRadix = 8
+    val maxPresses = 3
+    val screenDigits = 4
+
     fun String.toDisplay(): BigInteger = ifEmpty { "0" }.toBigInteger()
 
     fun Button.cappedAt(limit: BigInteger): Button = { value -> invoke(value).takeIf { it < limit } ?: value }
 
     fun button(label: String): Button =
         when {
-            label == "oct" -> { value -> value.toString(8).toDisplay() }
+            label == "oct" -> { value -> value.toString(octalRadix).toDisplay() }
             label == "bksp" -> { value -> value.toString().dropLast(1).toDisplay() }
             label.startsWith("*") -> { value -> value * label.drop(1).toBigInteger() }
             label.startsWith("/") -> { value -> value / label.drop(1).toBigInteger() }
@@ -31,10 +35,10 @@ fun main() {
 
     fun newlyReachable(buttons: List<Button>) = bfsLayers(BigInteger.ZERO) { value -> buttons.map { it(value) } }
 
-    fun part1(input: List<String>): BigInteger = newlyReachable(buttons(input)).take(4).flatten().sumOf { it }
+    fun part1(input: List<String>): BigInteger = newlyReachable(buttons(input)).take(maxPresses + 1).flatten().sumOf { it }
 
     fun part2(input: List<String>): BigInteger =
-        newlyReachable(buttons(input).map { it.cappedAt(BigInteger.TEN.pow(4)) }).flatten().sumOf { it }
+        newlyReachable(buttons(input).map { it.cappedAt(BigInteger.TEN.pow(screenDigits)) }).flatten().sumOf { it }
 
     val input = readInput("Day05")
     part1(input).println()

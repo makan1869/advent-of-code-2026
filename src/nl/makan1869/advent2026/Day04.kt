@@ -1,11 +1,10 @@
 package nl.makan1869.advent2026
 
 fun main() {
-    // A period works when every position it repeats onto agrees on at most one known color.
     fun fewestInstructions(barcode: String): Int =
         (1..barcode.length).first { period ->
-            (0 until period).all { start ->
-                (barcode.slice(start until barcode.length step period).toSet() - '?').size <= 1
+            (0..<period).all { start ->
+                (barcode.slice(start..<barcode.length step period).toSet() - '?').size <= 1
             }
         }
 

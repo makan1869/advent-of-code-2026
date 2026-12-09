@@ -1,6 +1,10 @@
 package nl.makan1869.advent2026
 
 fun main() {
+    val cornerWires = 2
+    val anchors = mapOf("1" to (47 to 30), "2" to (29 to 59), "3" to (56 to 35))
+    val lightToPlace = "2026"
+
     fun wires(input: List<String>): Map<String, Set<String>> =
         input
             .flatMap { line ->
@@ -28,12 +32,11 @@ fun main() {
 
     fun part2(
         input: List<String>,
-        anchors: Map<String, Position>,
         light: String,
     ): Position {
         val wires = wires(input)
 
-        val corners = wires.filterValues { it.size == 2 }.keys
+        val corners = wires.filterValues { it.size == cornerWires }.keys
         val fromFirst = wires.distancesFrom(corners.first())
         val side = fromFirst.values.max() / 2
         val fromSecond = wires.distancesFrom(corners.first { fromFirst.getValue(it) == side })
@@ -52,5 +55,5 @@ fun main() {
 
     val input = readInput("Day06")
     part1(input).println()
-    part2(input, mapOf("1" to (47 to 30), "2" to (29 to 59), "3" to (56 to 35)), "2026").println()
+    part2(input, lightToPlace).println()
 }

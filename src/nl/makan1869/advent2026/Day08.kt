@@ -1,6 +1,7 @@
 package nl.makan1869.advent2026
 
 fun main() {
+    val passwordStartOffset = 100_000_000_000_000
 
     tailrec fun letterAt(
         seed: String,
@@ -19,12 +20,12 @@ fun main() {
     ): String {
         val (seed, start, length) = input.map { it.substringAfter(": ") }
         val first = start.toLong() + extraStart
-        return (first until first + length.toLong()).map { letterAt(seed, it) }.joinToString("")
+        return (first..<first + length.toLong()).map { letterAt(seed, it) }.joinToString("")
     }
 
     fun part1(input: List<String>) = password(input, 0)
 
-    fun part2(input: List<String>) = password(input, 100_000_000_000_000)
+    fun part2(input: List<String>) = password(input, passwordStartOffset)
 
     val input = readInput("Day08")
     part1(input).println()
