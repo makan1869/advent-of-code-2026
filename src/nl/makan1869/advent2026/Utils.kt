@@ -2,6 +2,7 @@ package nl.makan1869.advent2026
 
 import java.math.BigInteger
 import java.security.MessageDigest
+import java.util.PriorityQueue
 import kotlin.io.path.Path
 import kotlin.io.path.readText
 import kotlin.math.sqrt
@@ -86,3 +87,47 @@ fun <T> fixedPoint(
     start: T,
     step: (T) -> T,
 ): T = generateSequence(start) { step(it).takeIf { next -> next != it } }.last()
+
+/**
+ * The four steps on a grid of rows and columns, by compass direction.
+ */
+val moves = mapOf('N' to (-1 to 0), 'S' to (1 to 0), 'E' to (0 to 1), 'W' to (0 to -1))
+
+/**
+ * Splits lines into the groups that are separated by blank lines.
+ */
+fun List<String>.paragraphs(): List<List<String>> = joinToString("\n").split("\n\n").map { it.lines() }
+
+/**
+ * Maps each position of a grid of lines, as (row, column), to the character there.
+ */
+fun List<String>.toGrid(): Map<Position, Char> =
+    flatMapIndexed { row, line -> line.mapIndexed { col, tile -> (row to col) to tile } }.toMap()
+
+/**
+ * A* search: the fewest steps from [start] to a state that satisfies [isGoal], where every step costs 1.
+ * [estimate] must never be more than the real number of steps left, and may drop by at most 1 per step.
+ * The implementation is toned down version of the explanation made https://medium.com/@ys.yogendra22/a-search-algorithm-explained-with-kotlin-graph-3b4c3c556f80
+ */
+fun <T> aStar(
+    start: T,
+    estimate: (T) -> Int,
+    isGoal: (T) -> Boolean,
+    next: (T) -> Iterable<T>,
+): Int {
+    val fewest = mutableMapOf(start to 0)
+    val queue = PriorityQueue(compareBy<Triple<Int, Int, T>> { it.first })
+    queue.add(Triple(estimate(start), 0, start))
+    while (queue.isNotEmpty()) {
+        val (_, steps, state) = queue.poll()
+        if (steps > fewest.getValue(state)) continue
+        if (isGoal(state)) return steps
+        for (neighbour in next(state)) {
+            if (steps + 1 < (fewest[neighbour] ?: Int.MAX_VALUE)) {
+                fewest[neighbour] = steps + 1
+                queue.add(Triple(steps + 1 + estimate(neighbour), steps + 1, neighbour))
+            }
+        }
+    }
+    error("The goal can't be reached")
+}

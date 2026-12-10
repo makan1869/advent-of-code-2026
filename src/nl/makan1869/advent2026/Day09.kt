@@ -3,7 +3,6 @@ package nl.makan1869.advent2026
 fun main() {
     val connections = mapOf('|' to "NS", '-' to "EW", 'F' to "SE", '7' to "SW", 'L' to "NE", 'J' to "NW")
     val printTimes = mapOf('|' to 2, '-' to 3, 'F' to 5, '7' to 7, 'L' to 11, 'J' to 13)
-    val moves = mapOf('N' to (-1 to 0), 'S' to (1 to 0), 'E' to (0 to 1), 'W' to (0 to -1))
     val baseFactor = 1L
     val rowFactor = 1L
     val columnFactor = 1000L
