@@ -131,3 +131,52 @@ fun <T> aStar(
     }
     error("The goal can't be reached")
 }
+
+/**
+ * The numbers that are in both ranges, as a range that is empty when there are none.
+ */
+infix fun LongRange.overlap(other: LongRange) = maxOf(first, other.first)..minOf(last, other.last)
+
+/**
+ * The compass direction that faces the other way.
+ */
+val opposite = mapOf('N' to 'S', 'S' to 'N', 'E' to 'W', 'W' to 'E')
+
+/**
+ * The positions in a grid that hold [tile].
+ */
+fun Map<Position, Char>.positionsOf(tile: Char) = filterValues { it == tile }.keys
+
+/**
+ * Whether a position is in the grid and not a wall (#).
+ */
+fun Map<Position, Char>.isOpen(position: Position) = getOrDefault(position, '#') != '#'
+
+/**
+ * The positions next to [position] that are open.
+ */
+fun Map<Position, Char>.openNeighbours(position: Position) = moves.values.map { position + it }.filter { isOpen(it) }
+
+/**
+ * Dijkstra's algorithm: the lowest cost of reaching each node, starting from [sources] with their given costs.
+ * [next] gives the nodes that can be reached from a node, with the cost of each step.
+ */
+fun <T> dijkstra(
+    sources: Map<T, Long>,
+    next: (T) -> Map<T, Long>,
+): Map<T, Long> {
+    val cheapest = sources.toMutableMap()
+    val queue = PriorityQueue(compareBy<Pair<Long, T>> { it.first })
+    sources.forEach { (node, cost) -> queue.add(cost to node) }
+    while (queue.isNotEmpty()) {
+        val (cost, node) = queue.poll()
+        if (cost > cheapest.getValue(node)) continue
+        for ((neighbour, step) in next(node)) {
+            if (cost + step < (cheapest[neighbour] ?: Long.MAX_VALUE)) {
+                cheapest[neighbour] = cost + step
+                queue.add(cost + step to neighbour)
+            }
+        }
+    }
+    return cheapest
+}
