@@ -6,7 +6,6 @@ fun main() {
     val baseFactor = 1L
     val rowFactor = 1L
     val columnFactor = 1000L
-    val opposite = mapOf('N' to 'S', 'S' to 'N', 'E' to 'W', 'W' to 'E')
 
     fun shapes(input: List<String>): Map<Position, Set<Char>> =
         input

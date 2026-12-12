@@ -1,12 +1,6 @@
 package nl.makan1869.advent2026
 
 fun main() {
-    fun Map<Position, Char>.positionsOf(tile: Char) = filterValues { it == tile }.keys
-
-    fun Map<Position, Char>.isOpen(position: Position) = getOrDefault(position, '#') != '#'
-
-    fun Map<Position, Char>.openNeighbours(position: Position) = moves.values.map { position + it }.filter { isOpen(it) }
-
     fun fewestSeparately(region: List<String>): Int {
         val tiles = region.toGrid()
         val shelters = tiles.positionsOf('S').toList()
